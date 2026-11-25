@@ -1,6 +1,6 @@
 # IETetris
 
-English | [Polski](README.pl.md)
+[Polski](README.md) | **English**
 
 ![VBA](https://img.shields.io/badge/VBA-Excel-217346) ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4) ![XVBA](https://img.shields.io/badge/Tooling-XVBA-475569)
 
