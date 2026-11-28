@@ -21,7 +21,8 @@ Public Const MAX_LEVEL = 5
 Public delayLevels(1 To MAX_LEVEL) As Integer
 Public statTetrominoes(1 To NUMBER_OF_TETROMINOES) As Long
 
-Public Const tetrisSheet = "IE Tetris"
+Public Const APP_NAME As String = "IEBlocks"
+Public Const tetrisSheet = "Plansza"
 
 Sub initDelayLevels()
     delayLevels(1) = 10
@@ -186,7 +187,7 @@ Function completeLine(ByVal r As Byte)
 End Function
 
 Sub delCompleteLines()
-    Dim rs As Byte, rd As Byte, c As Byte
+    Dim rs As Byte, rd As Byte, r As Byte, c As Byte
     rs = HEIGHT_TETRION
     rd = HEIGHT_TETRION
     
@@ -201,7 +202,13 @@ Sub delCompleteLines()
             completeLines = completeLines + 1
             rs = rs - 1
         End If
-    Loop Until rs = 1
+    Loop Until rs = 0
+
+    For r = 1 To rd
+        For c = 1 To WIDTH_TETRION
+            Tetrion(r, c) = COLLISION_FREE_COLOR
+        Next c
+    Next r
 End Sub
 
 Sub updateGame()

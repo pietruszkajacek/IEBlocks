@@ -1,9 +1,9 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} MainUserForm 
-   Caption         =   "IE Tetris © 2023-2024 Jacek Pietruszka"
-   ClientHeight    =   5892
-   ClientLeft      =   108
-   ClientTop       =   456
+   Caption         =   "IEBlocks"
+   ClientHeight    =   5895
+   ClientLeft      =   105
+   ClientTop       =   450
    ClientWidth     =   8400.001
    OleObjectBlob   =   "MainUserForm.frx":0000
    ShowModal       =   0   'False
@@ -36,4 +36,5 @@ End Sub
 Private Sub UserForm_Initialize()
     'HideTitleBar Me
     SystemButtonSettings Me, False
+    Me.Caption = Main.APP_NAME & " - 2023-2024 Jacek Pietruszka"
 End Sub

@@ -1,14 +1,14 @@
-# IETetris
+# IEBlocks
 
 [Polski](README.md) | **English**
 
 ![VBA](https://img.shields.io/badge/VBA-Excel-217346) ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4) ![XVBA](https://img.shields.io/badge/Tooling-XVBA-475569)
 
-A desktop implementation of the classic Tetris game in Microsoft Excel, written in Visual Basic for Applications (VBA). The project uses worksheet cells as a graphical rendering surface, an in-memory game board, and native Windows timers to drive gameplay.
+IEBlocks is a falling-block puzzle game written in VBA for Microsoft Excel. The project uses worksheet cells as a graphical rendering surface, an in-memory game board, and native Windows timers to drive gameplay.
 
 Originally developed as a VBA coursework project in Economic Informatics during the 2023/2024 winter semester.
 
-![IETetris gameplay screenshot](https://github.com/pietruszkajacek/IETetris/assets/9212855/12c65395-6ce0-474d-b7ce-2d54d2ed9666)
+![IEBlocks gameplay screenshot](docs/diagrams/gameplay-screenshot.png)
 
 ## Features
 
@@ -94,9 +94,7 @@ At most 16 matrix positions are inspected per candidate move: O(1) with fixed-si
 
 `delCompleteLines()` uses source (`rs`) and destination (`rd`) row indices, both initialized to the bottom of the board. A full row increments the completed-line count and is skipped; other rows are copied downward. This is a two-pointer compaction approach with O(W × H) time and O(1) auxiliary space.
 
-![Intended row compaction](docs/diagrams/en/line-clearing.svg)
-
-**Implementation note:** the diagram shows the intended algorithm. The current `Loop Until rs = 1` skips the first row and does not clear vacated top rows. Both edge cases are improvement opportunities, not claimed completed fixes.
+![Row compaction](docs/diagrams/en/line-clearing.svg)
 
 ### Game loop and input
 
@@ -146,7 +144,7 @@ The mechanism resembles commit/rollback at the application level, but is not an 
 ## Project structure
 
 ```text
-IETetris/
+IEBlocks/
 ├── index.xlsm                 # Playable macro-enabled workbook
 ├── config.json                # XVBA project configuration
 ├── package.json               # Development tooling dependencies
@@ -186,10 +184,13 @@ The VBA source is exported under `vba-files/` using XVBA, allowing source-level 
 ## Known limitations and improvement opportunities
 
 - Rotation is collision-checked in place; wall kicks and seven-bag randomization are not implemented.
-- Row compaction needs boundary handling and explicit clearing of vacated top rows.
 - Timer callback signatures, Windows API declarations and workbook-close cleanup should be reviewed for robustness.
 - The settings form is present as a scaffold rather than an implemented settings workflow.
 - No automated tests are included in the exported project.
+
+## License
+
+The original IEBlocks VBA code is released under the [ISC license](LICENSE).
 
 ## Author
 

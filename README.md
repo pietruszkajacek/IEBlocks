@@ -1,14 +1,14 @@
-# IETetris
+# IEBlocks
 
 **Polski** | [English](README.en.md)
 
 ![VBA](https://img.shields.io/badge/VBA-Excel-217346) ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4) ![XVBA](https://img.shields.io/badge/Tooling-XVBA-475569)
 
-Implementacja klasycznej gry Tetris w Microsoft Excel, napisana w języku Visual Basic for Applications (VBA). Projekt wykorzystuje komórki arkusza jako powierzchnię renderowania grafiki, model planszy przechowywany w pamięci oraz natywny timer systemu Windows.
+IEBlocks to gra logiczna napisana w VBA dla Microsoft Excel, w której gracz układa spadające tetromino. Projekt wykorzystuje komórki arkusza jako powierzchnię renderowania grafiki, model planszy przechowywany w pamięci oraz natywny timer systemu Windows.
 
 Projekt powstał jako zaliczenie z VBA na kierunku informatyka ekonomiczna w semestrze zimowym 2023/2024.
 
-![Zrzut ekranu gry IETetris](https://github.com/pietruszkajacek/IETetris/assets/9212855/12c65395-6ce0-474d-b7ce-2d54d2ed9666)
+![Zrzut ekranu gry IEBlocks](docs/diagrams/gameplay-screenshot.png)
 
 ## Funkcjonalności
 
@@ -94,9 +94,7 @@ Na jeden ruch sprawdzanych jest maksymalnie 16 pozycji macierzy: O(1) dla klock�
 
 `delCompleteLines()` wykorzystuje indeks wiersza źródłowego (`rs`) i docelowego (`rd`), inicjalizowane na dole planszy. Pełny wiersz zwiększa licznik ukończonych linii i jest pomijany; pozostałe są kopiowane w dół. Jest to kompaktowanie dwoma indeksami o złożoności czasowej O(W × H) i pamięci dodatkowej O(1).
 
-![Zamierzony efekt kompaktowania](docs/diagrams/pl/line-clearing.svg)
-
-**Uwaga implementacyjna:** diagram przedstawia zamierzony algorytm. Aktualne `Loop Until rs = 1` pomija pierwszy wiersz, a kod nie czyści zwolnionych pól u góry. Są to obszary do poprawy, a nie wykonane poprawki.
+![Kompaktowanie wierszy](docs/diagrams/pl/line-clearing.svg)
 
 ### Pętla gry i sterowanie
 
@@ -146,7 +144,7 @@ Mechanizm przypomina commit/rollback na poziomie aplikacji, lecz nie jest atomow
 ## Struktura projektu
 
 ```text
-IETetris/
+IEBlocks/
 ├── index.xlsm                 # Skoroszyt zawierający grę
 ├── config.json                # Konfiguracja XVBA
 ├── package.json               # Zależności narzędziowe
@@ -186,10 +184,13 @@ Kod VBA został wyeksportowany za pomocą XVBA do katalogu `vba-files/`, co umo�
 ## Ograniczenia i możliwości rozwoju
 
 - Obrót jest sprawdzany w bieżącej pozycji; nie zaimplementowano wall kicks ani losowania seven-bag.
-- Algorytm kompaktowania wierszy wymaga poprawienia obsługi pierwszego wiersza i czyszczenia zwolnionych pól.
 - Deklaracje Windows API, sygnatura callbacku timera oraz sprzątanie zasobów przy zamykaniu skoroszytu wymagają przeglądu.
 - Formularz ustawień jest szkieletem bez zaimplementowanej obsługi.
 - Projekt nie zawiera automatycznych testów.
+
+## Licencja
+
+Autorski kod VBA projektu IEBlocks jest udostępniany na [licencji ISC](LICENSE).
 
 ## Autor
 
