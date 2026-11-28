@@ -69,7 +69,7 @@ Sub drawTetrominoOnSheet(ByVal TetroNr As Integer, ByVal TetroRot As Integer, _
     For r = 1 To tetromino.height
         For c = 1 To tetromino.width
             If tetromino.matrix(r, c) = 1 Then
-                Worksheets(tetrisSheet).Cells(r + TetroY - 1, TetroX + c - 1).Interior.color = color
+                ThisWorkbook.Worksheets(tetrisSheet).Cells(r + TetroY - 1, TetroX + c - 1).Interior.color = color
             End If
         Next c
     Next r
@@ -85,7 +85,7 @@ Sub drawRectOnSheet(ByVal width As Integer, ByVal height As Integer, _
     Dim r As Byte, c As Byte
     For r = 1 To height
         For c = 1 To width
-            Worksheets(tetrisSheet).Cells(Y + r - 1, X + c - 1).Interior.color = color
+            ThisWorkbook.Worksheets(tetrisSheet).Cells(Y + r - 1, X + c - 1).Interior.color = color
         Next c
     Next r
 End Sub
@@ -103,7 +103,7 @@ Sub drawTetrionOnSheet(ByVal X As Byte, ByVal Y As Byte)
     'Application.ScreenUpdating = False
     For r = 1 To HEIGHT_TETRION
         For c = 1 To WIDTH_TETRION
-            Worksheets(tetrisSheet).Cells(Y_TETRION + r - 1, X_TETRION + c - 1).Interior.color = Tetrion(r, c)
+            ThisWorkbook.Worksheets(tetrisSheet).Cells(Y_TETRION + r - 1, X_TETRION + c - 1).Interior.color = Tetrion(r, c)
         Next c
     Next r
     'Application.ScreenUpdating = True
@@ -310,6 +310,7 @@ Sub mainLoop()
 End Sub
 
 Sub startGame()
+    ThisWorkbook.Activate
     initTetrominoes
     initDelayLevels
     resetTetrion
