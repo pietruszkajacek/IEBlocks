@@ -298,11 +298,11 @@ Sub mainLoop()
 
         MsgBox "KONIEC GRY!", _
             VBA.vbMsgBoxStyle.vbInformation, _
-            "IE Tetris"
+            APP_NAME
         
         If completeLines > 0 Then
-            If MsgBox("Twï¿½j wynik pozwala na dopisanie do listy najlepszych." & vbCrLf & _
-                "Czy chcesz to zrobiï¿½?", vbYesNo Or vbDefaultButton1, "Lista najlepszych graczy") = vbYes Then
+            If MsgBox("Twój wynik pozwala na dopisanie do listy najlepszych." & vbCrLf & _
+                "Czy chcesz to zrobiæ?", vbYesNo Or vbDefaultButton1, "Lista najlepszych graczy") = vbYes Then
                 BestPlayersUserForm.show
             End If
         End If
