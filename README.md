@@ -8,6 +8,8 @@ IEBlocks to gra logiczna napisana w VBA dla Microsoft Excel, w której gracz uk�
 
 Projekt powstał jako zaliczenie z VBA na kierunku informatyka ekonomiczna w semestrze zimowym 2023/2024.
 
+Od czasu zaliczenia w 2024 roku projekt otrzymał nazwę IEBlocks i przeszedł kilka aktualizacji. Poprawiłem usuwanie pełnych wierszy i zamykanie gry, dodałem automatyczną pauzę przy przełączaniu skoroszytów oraz uzupełniłem dokumentację o ilustrowane studium techniczne.
+
 ![Zrzut ekranu gry IEBlocks](docs/diagrams/gameplay-screenshot.png)
 
 ## Funkcjonalności

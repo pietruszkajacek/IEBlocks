@@ -8,6 +8,8 @@ IEBlocks is a falling-block puzzle game written in VBA for Microsoft Excel. The 
 
 Originally developed as a VBA coursework project in Economic Informatics during the 2023/2024 winter semester.
 
+Since completing the course in 2024, I have renamed the project IEBlocks and made several updates. I improved line clearing and game shutdown, added automatic pausing when switching workbooks, and expanded the documentation with an illustrated technical case study.
+
 ![IEBlocks gameplay screenshot](docs/diagrams/gameplay-screenshot.png)
 
 ## Features
