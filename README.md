@@ -119,7 +119,7 @@ Poprzedni stan aktywnego klocka zapisują `prevXTetro`, `prevYTetro`, `prevTetro
 
 ![Renderowanie przyrostowe](docs/diagrams/pl/rendering.svg)
 
-Ogranicza to zwykłą aktualizację planszy do ośmiu przypisań koloru zamiast 200, nie licząc aktualizacji formularzy i innych operacji. Jest to liczba operacji, a nie zmierzony wzrost wydajności. Gra działa w bieżącym trybie przeliczania Excela. Zakończenie gry lub zamknięcie skoroszytu zatrzymuje timer i zwalnia klawisze.
+Ogranicza to zwykłą aktualizację planszy do ośmiu przypisań koloru zamiast 200, nie licząc aktualizacji formularzy i innych operacji. Jest to liczba operacji, a nie zmierzony wzrost wydajności. Gra działa w bieżącym trybie przeliczania Excela. Przełączenie do innego skoroszytu w tej samej instancji Excela wstrzymuje grę i zwalnia klawisze. Po powrocie gra wznawia się automatycznie. Zakończenie gry lub zamknięcie skoroszytu zatrzymuje timer i zwalnia klawisze.
 
 ### Interfejs i integracja systemowa
 

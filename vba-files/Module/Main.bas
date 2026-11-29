@@ -309,6 +309,7 @@ Sub mainLoop()
 End Sub
 
 Sub startGame()
+    If gameStarted Then stopGame
     ThisWorkbook.Activate
     initTetrominoes
     initDelayLevels

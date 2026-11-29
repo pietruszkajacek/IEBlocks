@@ -31,6 +31,8 @@ Sub timerEvent(ByVal hwnd As LongPtr, ByVal message As Long, _
     If Not gameStarted Or eventId <> TimerID Then Exit Sub
 
     On Error Resume Next
+    If Not (Application.ActiveWorkbook Is ThisWorkbook) Then Exit Sub
+
     Main.mainLoop
 End Sub
 

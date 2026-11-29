@@ -119,7 +119,7 @@ The previous active piece is tracked using `prevXTetro`, `prevYTetro`, `prevTetr
 
 ![Incremental rendering](docs/diagrams/en/rendering.svg)
 
-This limits ordinary board updates to eight color assignments instead of 200, excluding form updates and other work. This is an operation count, not a measured speedup. The game runs in the current Excel calculation mode. Ending the game or closing the workbook stops the timer and releases the keyboard shortcuts.
+This limits ordinary board updates to eight color assignments instead of 200, excluding form updates and other work. This is an operation count, not a measured speedup. The game runs in the current Excel calculation mode. Switching to another workbook in the same Excel instance pauses the game and releases the keyboard shortcuts. The game resumes when you return. Ending the game or closing the workbook stops the timer and releases the shortcuts.
 
 ### User interface and native integration
 
