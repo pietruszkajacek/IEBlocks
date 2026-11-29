@@ -293,8 +293,7 @@ Sub mainLoop()
         statTetro MainUserForm
         delay = delay + 1
     Else
-        stopTimer
-        freeKeys
+        stopGame
 
         MsgBox "KONIEC GRY!", _
             VBA.vbMsgBoxStyle.vbInformation, _

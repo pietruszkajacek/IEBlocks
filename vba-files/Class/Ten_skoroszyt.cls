@@ -20,3 +20,12 @@ Private Sub Workbook_Open()
     MainUserForm.show
 End Sub
 
+Private Sub Workbook_BeforeClose(Cancel As Boolean)
+    On Error GoTo CleanupFailed
+    Main.stopGame
+    If TimerID = 0 Then Exit Sub
+
+CleanupFailed:
+    Cancel = True
+    MsgBox "Nie uda³o siê bezpiecznie zatrzymaæ gry.", vbExclamation, Main.APP_NAME
+End Sub

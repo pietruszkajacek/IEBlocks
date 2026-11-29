@@ -1,16 +1,17 @@
 Attribute VB_Name = "Keys"
 Option Explicit
 
+Private keysBound As Boolean
+
 Sub bindKeys()
-    'Application.ScreenUpdating = False
+    If keysBound Then Exit Sub
+
+    keysBound = True
     Application.OnKey "{LEFT}", "tetroLeft"
     Application.OnKey "{UP}", "tetroRotate"
     Application.OnKey "{DOWN}", "tetroDown"
     Application.OnKey "{RIGHT}", "tetroRight"
     Application.OnKey "{ESC}", "StopGame"
-    'Application.ScreenUpdating = True
-    Application.Calculation = xlCalculationManual
-    Application.EnableEvents = False
 End Sub
 
 Private Sub tetroLeft()
@@ -57,13 +58,13 @@ Private Sub tetroDown()
 End Sub
 
 Sub freeKeys()
+    If Not keysBound Then Exit Sub
+
     Application.OnKey "{LEFT}"
     Application.OnKey "{UP}"
     Application.OnKey "{DOWN}"
     Application.OnKey "{RIGHT}"
     Application.OnKey "{ESC}"
-    'Application.ScreenUpdating = True
-    Application.Calculation = xlCalculationAutomatic
-    Application.EnableEvents = True
+    keysBound = False
 End Sub
 

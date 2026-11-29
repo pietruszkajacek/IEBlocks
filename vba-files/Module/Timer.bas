@@ -1,57 +1,40 @@
 Attribute VB_Name = "Timer"
 Option Explicit
 
-#If Win64 Then
-  Public Declare PtrSafe Function SetTimer Lib "user32" ( _
-      ByVal hwnd As LongLong, _
-      ByVal nIDEvent As LongLong, _
-      ByVal uElapse As LongLong, _
-      ByVal lpTimerFunc As LongLong) As LongLong
-  
-  Public Declare PtrSafe Function KillTimer Lib "user32" ( _
-      ByVal hwnd As LongLong, _
-      ByVal nIDEvent As LongLong) As LongLong
-  
-  Public TimerID As LongLong
+Public Declare PtrSafe Function SetTimer Lib "user32" ( _
+    ByVal hwnd As LongPtr, _
+    ByVal nIDEvent As LongPtr, _
+    ByVal uElapse As Long, _
+    ByVal lpTimerFunc As LongPtr) As LongPtr
 
-  Public Declare PtrSafe Function GetSystemMetrics Lib "user32" ( _
-      ByVal nIndex As LongLong) As LongLong
+Public Declare PtrSafe Function KillTimer Lib "user32" ( _
+    ByVal hwnd As LongPtr, _
+    ByVal nIDEvent As LongPtr) As Long
 
-#Else
-  Public Declare PtrSafe Function SetTimer Lib "user32" ( _
-      ByVal hwnd As Long, _
-      ByVal nIDEvent As Long, _
-      ByVal uElapse As Long, _
-      ByVal lpTimerFunc As Long) As Long
+Public Declare PtrSafe Function GetSystemMetrics Lib "user32" ( _
+    ByVal nIndex As Long) As Long
 
-  Public Declare PtrSafe Function KillTimer Lib "user32" ( _
-      ByVal hwnd As Long, _
-      ByVal nIDEvent As Long) As Long
-
-  Public TimerID As Long
-
-  Public Declare PtrSafe Function GetSystemMetrics Lib "user32" ( _
-      ByVal nIndex As Long) As Long
-#End If
+Public TimerID As LongPtr
 
 Sub startTimer()
-  If gameStarted = True Then
-    If TimerID <> 0 Then
-        KillTimer 0, TimerID
-        TimerID = 0
+    If Not gameStarted Then Exit Sub
+
+    stopTimer
+    If TimerID = 0 Then
+        TimerID = SetTimer(0, 0, speed, AddressOf timerEvent)
     End If
-    TimerID = SetTimer(0, 0, speed, AddressOf timerEvent)
-  End If
+    If TimerID = 0 Then Main.stopGame
 End Sub
 
-Sub timerEvent()
-  On Error Resume Next
-  If gameStarted = True Then Main.mainLoop
-  'Exit Sub
+Sub timerEvent(ByVal hwnd As LongPtr, ByVal message As Long, _
+               ByVal eventId As LongPtr, ByVal tickCount As Long)
+    If Not gameStarted Or eventId <> TimerID Then Exit Sub
+
+    On Error Resume Next
+    Main.mainLoop
 End Sub
 
 Sub stopTimer()
-  KillTimer 0, TimerID
-  TimerID = 0
+    If TimerID = 0 Then Exit Sub
+    If KillTimer(0, TimerID) <> 0 Then TimerID = 0
 End Sub
-

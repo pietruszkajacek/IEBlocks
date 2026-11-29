@@ -119,7 +119,7 @@ The previous active piece is tracked using `prevXTetro`, `prevYTetro`, `prevTetr
 
 ![Incremental rendering](docs/diagrams/en/rendering.svg)
 
-This limits ordinary board updates to eight color assignments instead of 200, excluding form updates and other work. This is an operation count, not a measured speedup. Automatic calculation and Excel events are disabled during play and restored to fixed defaults on exit.
+This limits ordinary board updates to eight color assignments instead of 200, excluding form updates and other work. This is an operation count, not a measured speedup. The game runs in the current Excel calculation mode. Ending the game or closing the workbook stops the timer and releases the keyboard shortcuts.
 
 ### User interface and native integration
 
@@ -184,7 +184,7 @@ The VBA source is exported under `vba-files/` using XVBA, allowing source-level 
 ## Known limitations and improvement opportunities
 
 - Rotation is collision-checked in place; wall kicks and seven-bag randomization are not implemented.
-- Timer callback signatures, Windows API declarations and workbook-close cleanup should be reviewed for robustness.
+- Windows API declarations used for window controls still need a compatibility review.
 - The settings form is present as a scaffold rather than an implemented settings workflow.
 - No automated tests are included in the exported project.
 

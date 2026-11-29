@@ -119,7 +119,7 @@ Poprzedni stan aktywnego klocka zapisują `prevXTetro`, `prevYTetro`, `prevTetro
 
 ![Renderowanie przyrostowe](docs/diagrams/pl/rendering.svg)
 
-Ogranicza to zwykłą aktualizację planszy do ośmiu przypisań koloru zamiast 200, nie licząc aktualizacji formularzy i innych operacji. Jest to liczba operacji, a nie zmierzony wzrost wydajności. Podczas gry wyłączane są automatyczne przeliczanie i zdarzenia Excela, a po zakończeniu przywracane są ustawienia domyślne.
+Ogranicza to zwykłą aktualizację planszy do ośmiu przypisań koloru zamiast 200, nie licząc aktualizacji formularzy i innych operacji. Jest to liczba operacji, a nie zmierzony wzrost wydajności. Gra działa w bieżącym trybie przeliczania Excela. Zakończenie gry lub zamknięcie skoroszytu zatrzymuje timer i zwalnia klawisze.
 
 ### Interfejs i integracja systemowa
 
@@ -184,7 +184,7 @@ Kod VBA został wyeksportowany za pomocą XVBA do katalogu `vba-files/`, co umo�
 ## Ograniczenia i możliwości rozwoju
 
 - Obrót jest sprawdzany w bieżącej pozycji; nie zaimplementowano wall kicks ani losowania seven-bag.
-- Deklaracje Windows API, sygnatura callbacku timera oraz sprzątanie zasobów przy zamykaniu skoroszytu wymagają przeglądu.
+- Deklaracje Windows API używane do obsługi okien wymagają przeglądu zgodności.
 - Formularz ustawień jest szkieletem bez zaimplementowanej obsługi.
 - Projekt nie zawiera automatycznych testów.
 
